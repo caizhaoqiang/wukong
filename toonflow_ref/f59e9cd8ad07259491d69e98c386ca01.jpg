@@ -1,0 +1,23 @@
+--------------------------3ZivlYVno7PBZtap0YMsbI
+Content-Disposition: form-data; name="file"; filename="2026-12-10.md"
+Content-Type: application/octet-stream
+
+# 2026-12-10 工作日志
+
+## 软件安装：BeeFTV v2.9.3
+- 从官方 GitHub Releases（glanderness/BeefTV）下载 Windows x64 NSIS 安装包，存于 `D:\BeefTV-Download\BeefTV-v2.9.3-windows-amd64-setup.exe`（154MB）。
+- 静默安装命令：`setup.exe /S /D=D:\BeefTV`，ExitCode 0，安装目录 `D:\BeefTV`。
+- 验证：主程序 `D:\BeefTV\BeefTV.exe`（60.6MB）、卸载器、注册表 InstallLocation=D:\BeefTV、桌面与开始菜单快捷方式均已生成。
+- 备注：Windows 包未做 Authenticode 签名，首次打开可能触发 SmartScreen 提示，需手动「仍要运行」。
+
+## BeeFTV Agnes 桥接落地（23:47 更新）
+- 用户要求界面操作不改代码 → 改用 UIAutomation（comtypes）+ CLI 双通道完成配置
+- BeeFTV「连接你的模型服务」对话框：Base URL http://127.0.0.1:10591，Key=local，读取到 2 个 flash 模型；视频协议实际落为 newapi（POST /v1/videos + GET /v1/videos/{id}，与 bridge 匹配）
+- MCP 凭据：client-5fff56d585817d6d / a8840af482e432f95add29555d45980f，CLI business/ops 全通
+- 端到端实测：图片成功（1024x1024 PNG，broker Key 领还正常）；视频提交成功（task_bvy63UVla5LPUdCw5h9ax9ozE3b3VJTx，720P/4s，Agnes 侧 pending 排队中）
+- 测试画布 e70565d03b52c59d89cc7753437debc4
+- bridge.mjs 已加：全路径请求日志 + video-jobs.json 持久化（重启不再丢任务表）
+- 教训：从终端启动 WebView2 应用会带 WorkBuddy 代理环境变量导致黑屏，必须 explorer 启动；BeeFTV 配置存 local-model-config.json（加密）而非 SQLite
+- 23:52 视频端到端成功：节点 success/succeeded，assetId generation_335a...（video/mp4 746KB），BeeFTV→bridge→broker→Agnes 全链路双向（图+视频）验证通过
+
+--------------------------3ZivlYVno7PBZtap0YMsbI--
